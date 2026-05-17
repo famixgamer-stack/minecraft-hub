@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Minecraft Hub</title>
+
+  <style>
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #0f172a;
+      color: white;
+    }
+
+    header {
+      background: linear-gradient(90deg, #16a34a, #22c55e);
+      text-align: center;
+      padding: 25px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+    }
+
+    header h1 {
+      font-size: 45px;
+      margin-bottom: 10px;
+    }
+
+    nav {
+      background: #111827;
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      padding: 15px;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #22c55e;
+    }
+
+    .hero {
+      background-image:
+        linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+        url('https://images.unsplash.com/photo-1627856014754-2907e2355d17?q=80&w=1400&auto=format&fit=crop');
+
+      background-size: cover;
+      background-position: center;
+
+      text-align: center;
+      padding: 120px 20px;
+    }
+
+    .hero h2 {
+      font-size: 58px;
+      margin-bottom: 15px;
+      animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+      from {
+        text-shadow: 0 0 10px #22c55e;
+      }
+
+      to {
+        text-shadow: 0 0 25px #22c55e;
+      }
+    }
+
+    .hero p {
+      font-size: 20px;
+      color: #e2e8f0;
+      margin-bottom: 30px;
+    }
+
+    .search-box {
+      max-width: 500px;
+      margin: auto;
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .search-box input {
+      padding: 14px;
+      width: 300px;
+      border: none;
+      border-radius: 10px;
+      outline: none;
+      font-size: 16px;
+    }
+
+    .search-box button {
+      padding: 14px 20px;
+    }
+
+    .section {
+      max-width: 1200px;
+      margin: auto;
+      padding: 60px 20px;
+    }
+
+    .section h3 {
+      color: #22c55e;
+      font-size: 34px;
+      margin-bottom: 25px;
+      text-align: center;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: #1e293b;
+      border-radius: 16px;
+      overflow: hidden;
+      transition: 0.3s;
+      box-shadow: 0 0 15px rgba(0,0,0,0.3);
+    }
+
+    .card:hover {
+      transform: translateY(-10px) scale(1.02);
+      background: #334155;
+      box-shadow: 0 0 25px rgba(34,197,94,0.5);
+    }
+
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 18px;
+    }
+
+    .card h4 {
+      margin-bottom: 10px;
+      font-size: 24px;
+    }
+
+    .card p {
+      color: #cbd5e1;
+      margin-bottom: 15px;
+      line-height: 1.5;
+    }
+
+    button {
+      background: #22c55e;
+      color: white;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #16a34a;
+      transform: scale(1.05);
+    }
+
+    .stats {
+      background: #111827;
+      padding: 50px 20px;
+    }
+
+    .stats-container {
+      max-width: 1000px;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      text-align: center;
+    }
+
+    .stat-box {
+      background: #1e293b;
+      padding: 30px;
+      border-radius: 16px;
+      transition: 0.3s;
+    }
+
+    .stat-box:hover {
+      transform: translateY(-8px);
+      background: #334155;
+    }
+
+    .stat-box h2 {
+      color: #22c55e;
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+
+    .tutorials {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+    }
+
+    .tutorial-box {
+      background: #1e293b;
+      padding: 25px;
+      border-radius: 16px;
+      transition: 0.3s;
+    }
+
+    .tutorial-box:hover {
+      background: #334155;
+      transform: translateY(-8px);
+    }
+
+    .tutorial-box h4 {
+      color: #22c55e;
+      margin-bottom: 10px;
+      font-size: 24px;
+    }
+
+    .tutorial-box p {
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+
+    footer {
+      background: #111827;
+      text-align: center;
+      padding: 25px;
+      color: #94a3b8;
+      margin-top: 40px;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>Minecraft Hub</h1>
+    <p>Best Minecraft Skins, Maps, Seeds & Tutorials</p>
+  </header>
+
+  <nav>
+    <a href="#">Home</a>
+    <a href="#skins">Skins</a>
+    <a href="#maps">Maps</a>
+    <a href="#seeds">Seeds</a>
+    <a href="#tutorials">Tutorials</a>
+  </nav>
+
+  <section class="hero">
+
+    <h2>Minecraft Gaming World</h2>
+
+    <p>Download free Minecraft content and improve your gameplay.</p>
+
+    <div class="search-box">
+
+      <input type="text" placeholder="Search skins, maps, seeds...">
+
+      <button>Search</button>
+
+    </div>
+
+  </section>
+
+  <section class="stats">
+
+    <div class="stats-container">
+
+      <div class="stat-box">
+        <h2>500+</h2>
+        <p>Free Skins</p>
+      </div>
+
+      <div class="stat-box">
+        <h2>200+</h2>
+        <p>Maps</p>
+      </div>
+
+      <div class="stat-box">
+        <h2>100+</h2>
+        <p>Best Seeds</p>
+      </div>
+
+      <div class="stat-box">
+        <h2>10K+</h2>
+        <p>Players</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="section" id="skins">
+
+    <h3>Popular Skins</h3>
+
+    <div class="cards">
+
+      <div class="card">
+
+        <img src="https://images.unsplash.com/photo-1632501641765-e568d28b0015?q=80&w=1200&auto=format&fit=crop">
+
+        <div class="card-content">
+
+          <h4>Futuristic Skin</h4>
+
+          <p>Cyber style Minecraft skin for futuristic players.</p>
+
+          <a href="downloads/skin-pack.zip" download>
+            <button>Download</button>
+          </a>
+
+        </div>
+
+      </div>
+
+      <div class="card">
+
+        <img src="https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?q=80&w=1200&auto=format&fit=crop">
+
+        <div class="card-content">
+
+          <h4>PvP Warrior</h4>
+
+          <p>Best Minecraft PvP skin for battles and servers.</p>
+
+          <a href="downloads/skin-pack.zip" download>
+            <button>Download</button>
+          </a>
+
+        </div>
+
+      </div>
+
+      <div class="card">
+
+        <img src="https://images.unsplash.com/photo-1627588040935-c8c6c3dd6ec5?q=80&w=1200&auto=format&fit=crop">
+
+        <div class="card-content">
+
+          <h4>Anime Fighter</h4>
+
+          <p>Anime inspired Minecraft fighter skin.</p>
+
+          <a href="downloads/skin-pack.zip" download>
+            <button>Download</button>
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="section" id="maps">
+
+    <h3>Best Maps</h3>
+
+    <div class="cards">
+
+      <div class="card">
+
+        <img src="https://images.unsplash.com/photo-1626544827763-d516dce335e2?q=80&w=1200&auto=format&fit=crop">
+
+        <div class="card-content">
+
+          <h4>Survival Island</h4>
+
+          <p>Challenge yourself on a survival island map.</p>
+
+          <a href="downloads/map-world.zip" download>
+            <button>Download</button>
+          </a>
+
+        </div>
+
+      </div>
+
+      <div class="card">
+
+        <img src="https://images.unsplash.com/photo-1614294148960-9aa740632a87?q=80&w=1200&auto=format&fit=crop">
+
+        <div class="card-content">
+
+          <h4>Temple Adventure</h4>
+
+          <p>Explore temples and hidden treasures.</p>
+
+          <a href="downloads/map-world.zip" download>
+            <button>Download</button>
+          </a>
+
+        </div>
+
+      </div>
+
+      <div class="card">
+
+        <img src="https://images.unsplash.com/photo-1598550476439-6847785fcea6?q=80&w=1200&auto=format&fit=crop">
+
+        <div class="card-content">
+
+          <h4>Parkour World</h4>
+
+          <p>Fun parkour challenges for Minecraft players.</p>
+
+          <a href="downloads/map-world.zip" download>
+            <button>Download</button>
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="section" id="seeds">
+
+    <h3>Best Seeds</h3>
+
+    <div class="cards">
+
+      <div class="card">
+
+        <img src="https://images.unsplash.com/photo-1627856013091-fed6e4e30025?q=80&w=1200&auto=format&fit=crop">
+
+        <div class="card-content">
+
+          <h4>Village Seed</h4>
+
+          <p>Seed: 123456789</p>
+
+        </div>
+
+      </div>
+
+      <div class="card">
+
+        <img src="https://images.unsplash.com/photo-1635322966219-b75ed372eb01?q=80&w=1200&auto=format&fit=crop">
+
+        <div class="card-content">
+
+          <h4>Mountain Seed</h4>
+
+          <p>Seed: 987654321</p>
+
+        </div>
+
+      </div>
+
+      <div class="card">
+
+        <img src="https://images.unsplash.com/photo-1610563166150-b34df4f3bcd6?q=80&w=1200&auto=format&fit=crop">
+
+        <div class="card-content">
+
+          <h4>Cherry Blossom Seed</h4>
+
+          <p>Seed: 456789123</p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="section" id="tutorials">
+
+    <h3>Building Tutorials</h3>
+
+    <div class="tutorials">
+
+      <div class="tutorial-box">
+
+        <h4>Modern House</h4>
+
+        <p>Learn how to build a stylish modern Minecraft house step by step.</p>
+
+      </div>
+
+      <div class="tutorial-box">
+
+        <h4>Redstone Door</h4>
+
+        <p>Create automatic Minecraft redstone doors with easy tutorial guides.</p>
+
+      </div>
+
+      <div class="tutorial-box">
+
+        <h4>Castle Build</h4>
+
+        <p>Build giant Minecraft castles using simple building techniques.</p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <footer>
+    <p>© 2026 Minecraft Hub | Made for Minecraft Players</p>
+  </footer>
+
+</body>
+
+</html>
