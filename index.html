@@ -1,11 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <title>Minecraft Hub</title>
 
   <style>
@@ -40,7 +37,7 @@
     }
 
     header h1{
-      font-size:50px;
+      font-size:52px;
       margin-bottom:10px;
     }
 
@@ -85,16 +82,16 @@
     .hero{
       background:
       linear-gradient(rgba(0,0,0,0.7),rgba(0,0,0,0.7)),
-      url('images/hero.jpg');
+      url('https://images.unsplash.com/photo-1627856014754-2907e2355d17?q=80&w=1400&auto=format&fit=crop');
 
       background-size:cover;
       background-position:center;
       text-align:center;
-      padding:160px 20px;
+      padding:170px 20px;
     }
 
     .hero h2{
-      font-size:70px;
+      font-size:72px;
       color:#22c55e;
       margin-bottom:15px;
       animation:glow 2s infinite alternate;
@@ -257,37 +254,25 @@
       margin-bottom:10px;
     }
 
-    .server-box{
+    .server-box,
+    .news-box,
+    .tutorial-box{
       background:#1e293b;
       padding:25px;
       border-radius:16px;
       margin-bottom:20px;
     }
 
-    body.light-mode .server-box{
+    body.light-mode .server-box,
+    body.light-mode .news-box,
+    body.light-mode .tutorial-box{
       background:white;
       color:#111827;
     }
 
-    .server-box h4{
-      color:#22c55e;
-      margin-bottom:10px;
-      font-size:26px;
-    }
-
-    .news-box{
-      background:#1e293b;
-      padding:25px;
-      border-radius:16px;
-      margin-bottom:20px;
-    }
-
-    body.light-mode .news-box{
-      background:white;
-      color:#111827;
-    }
-
-    .news-box h4{
+    .server-box h4,
+    .news-box h4,
+    .tutorial-box h4{
       color:#22c55e;
       margin-bottom:10px;
       font-size:26px;
@@ -391,16 +376,14 @@
     }
 
   </style>
-
 </head>
-
 <body>
 
   <header>
 
     <h1>Minecraft Hub</h1>
 
-    <p>Best Minecraft Maps, Skins & Servers</p>
+    <p>Best Minecraft Maps, Skins, Servers & Tutorials</p>
 
   </header>
 
@@ -410,6 +393,7 @@
     <a href="#skins">Skins</a>
     <a href="#maps">Maps</a>
     <a href="#servers">Servers</a>
+    <a href="#tutorials">Tutorials</a>
     <a href="#news">News</a>
     <a href="#gallery">Gallery</a>
     <a href="#comments">Comments</a>
@@ -426,7 +410,7 @@
 
     <p>Download free Minecraft content and improve gameplay.</p>
 
-    <button>Explore Now</button>
+    <button onclick="scrollToSection()">Explore Now</button>
 
   </section>
 
@@ -479,10 +463,9 @@
 
       <div class="card">
 
-        <button class="like-btn"
-        onclick="like()">❤️</button>
+        <button class="like-btn" onclick="like()">❤️</button>
 
-        <img src="images/skin1.jpg">
+        <img src="https://images.unsplash.com/photo-1632501641765-e568d28b0015?q=80&w=1200&auto=format&fit=crop">
 
         <div class="card-content">
 
@@ -500,10 +483,9 @@
 
       <div class="card">
 
-        <button class="like-btn"
-        onclick="like()">❤️</button>
+        <button class="like-btn" onclick="like()">❤️</button>
 
-        <img src="images/skin2.jpg">
+        <img src="https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?q=80&w=1200&auto=format&fit=crop">
 
         <div class="card-content">
 
@@ -531,10 +513,9 @@
 
       <div class="card">
 
-        <button class="like-btn"
-        onclick="like()">❤️</button>
+        <button class="like-btn" onclick="like()">❤️</button>
 
-        <img src="images/map1.jpg">
+        <img src="https://images.unsplash.com/photo-1626544827763-d516dce335e2?q=80&w=1200&auto=format&fit=crop">
 
         <div class="card-content">
 
@@ -543,6 +524,26 @@
           <p>Hard survival challenge map.</p>
 
           <a href="downloads/map-world.zip" download>
+            <button>Download</button>
+          </a>
+
+        </div>
+
+      </div>
+
+      <div class="card">
+
+        <button class="like-btn" onclick="like()">❤️</button>
+
+        <img src="https://images.unsplash.com/photo-1614294148960-9aa740632a87?q=80&w=1200&auto=format&fit=crop">
+
+        <div class="card-content">
+
+          <h4>Temple Adventure</h4>
+
+          <p>Explore hidden Minecraft temples.</p>
+
+          <a href="downloads/map2.zip" download>
             <button>Download</button>
           </a>
 
@@ -584,6 +585,28 @@
 
   </section>
 
+  <section class="section" id="tutorials">
+
+    <h3>Building Tutorials</h3>
+
+    <div class="tutorial-box">
+
+      <h4>Modern House Tutorial</h4>
+
+      <p>Learn how to build a modern Minecraft house.</p>
+
+    </div>
+
+    <div class="tutorial-box">
+
+      <h4>Redstone Door Guide</h4>
+
+      <p>Create amazing automatic redstone doors.</p>
+
+    </div>
+
+  </section>
+
   <section class="section" id="news">
 
     <h3>Minecraft News</h3>
@@ -592,9 +615,7 @@
 
       <h4>New Minecraft Update Coming</h4>
 
-      <p>
-        Mojang announced new survival features and mobs.
-      </p>
+      <p>Mojang announced new survival features and mobs.</p>
 
     </div>
 
@@ -602,9 +623,7 @@
 
       <h4>Best Seeds of 2026</h4>
 
-      <p>
-        Explore amazing survival seeds with villages.
-      </p>
+      <p>Explore amazing survival seeds with villages.</p>
 
     </div>
 
@@ -616,10 +635,13 @@
 
     <div class="gallery">
 
-      <img src="images/skin1.jpg">
-      <img src="images/skin2.jpg">
-      <img src="images/map1.jpg">
-      <img src="images/hero.jpg">
+      <img src="https://images.unsplash.com/photo-1627856013091-fed6e4e30025?q=80&w=1200&auto=format&fit=crop">
+
+      <img src="https://images.unsplash.com/photo-1635322966219-b75ed372eb01?q=80&w=1200&auto=format&fit=crop">
+
+      <img src="https://images.unsplash.com/photo-1610563166150-b34df4f3bcd6?q=80&w=1200&auto=format&fit=crop">
+
+      <img src="https://images.unsplash.com/photo-1604076913837-52ab5629fba9?q=80&w=1200&auto=format&fit=crop">
 
     </div>
 
@@ -648,16 +670,13 @@
 
     <h3>Subscribe For Updates</h3>
 
-    <p>
-      Get latest Minecraft maps and skins updates.
-    </p>
+    <p>Get latest Minecraft maps and skins updates.</p>
 
-    <input type="email"
-    placeholder="Enter your email">
+    <input type="email" placeholder="Enter your email">
 
     <br>
 
-    <button>Subscribe</button>
+    <button onclick="subscribe()">Subscribe</button>
 
   </section>
 
@@ -744,8 +763,20 @@
 
     }
 
+    function subscribe(){
+
+      alert("Subscribed Successfully 🔥");
+
+    }
+
+    function scrollToSection(){
+
+      document.getElementById("skins")
+      .scrollIntoView();
+
+    }
+
   </script>
 
 </body>
-
 </html>
