@@ -2,6 +2,7 @@
 <html lang="en">
 
 <head>
+
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -84,7 +85,7 @@
     .hero{
       background:
       linear-gradient(rgba(0,0,0,0.7),rgba(0,0,0,0.7)),
-      url('https://images.unsplash.com/photo-1627856014754-2907e2355d17?q=80&w=1400&auto=format&fit=crop');
+      url('images/hero.jpg');
 
       background-size:cover;
       background-position:center;
@@ -243,16 +244,11 @@
       background:#1e293b;
       padding:35px;
       border-radius:16px;
-      transition:0.3s;
     }
 
     body.light-mode .stat-box{
       background:white;
       color:#111827;
-    }
-
-    .stat-box:hover{
-      transform:translateY(-8px);
     }
 
     .stat-box h2{
@@ -395,6 +391,7 @@
     }
 
   </style>
+
 </head>
 
 <body>
@@ -427,7 +424,7 @@
 
     <h2>Minecraft Gaming World</h2>
 
-    <p>Download free Minecraft content and improve your gameplay.</p>
+    <p>Download free Minecraft content and improve gameplay.</p>
 
     <button>Explore Now</button>
 
@@ -482,9 +479,10 @@
 
       <div class="card">
 
-        <button class="like-btn" onclick="like()">❤️</button>
+        <button class="like-btn"
+        onclick="like()">❤️</button>
 
-        <img src="https://images.unsplash.com/photo-1632501641765-e568d28b0015?q=80&w=1200&auto=format&fit=crop">
+        <img src="images/skin1.jpg">
 
         <div class="card-content">
 
@@ -492,7 +490,9 @@
 
           <p>Best Minecraft PvP skin.</p>
 
-          <button>Download</button>
+          <a href="downloads/skin1.zip" download>
+            <button>Download</button>
+          </a>
 
         </div>
 
@@ -500,9 +500,10 @@
 
       <div class="card">
 
-        <button class="like-btn" onclick="like()">❤️</button>
+        <button class="like-btn"
+        onclick="like()">❤️</button>
 
-        <img src="https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?q=80&w=1200&auto=format&fit=crop">
+        <img src="images/skin2.jpg">
 
         <div class="card-content">
 
@@ -510,25 +511,9 @@
 
           <p>Anime inspired Minecraft skin.</p>
 
-          <button>Download</button>
-
-        </div>
-
-      </div>
-
-      <div class="card">
-
-        <button class="like-btn" onclick="like()">❤️</button>
-
-        <img src="https://images.unsplash.com/photo-1627588040935-c8c6c3dd6ec5?q=80&w=1200&auto=format&fit=crop">
-
-        <div class="card-content">
-
-          <h4>Future Soldier</h4>
-
-          <p>Cyber futuristic Minecraft skin.</p>
-
-          <button>Download</button>
+          <a href="downloads/skin-pack.zip" download>
+            <button>Download</button>
+          </a>
 
         </div>
 
@@ -546,9 +531,10 @@
 
       <div class="card">
 
-        <button class="like-btn" onclick="like()">❤️</button>
+        <button class="like-btn"
+        onclick="like()">❤️</button>
 
-        <img src="https://images.unsplash.com/photo-1626544827763-d516dce335e2?q=80&w=1200&auto=format&fit=crop">
+        <img src="images/map1.jpg">
 
         <div class="card-content">
 
@@ -556,25 +542,9 @@
 
           <p>Hard survival challenge map.</p>
 
-          <button>Download</button>
-
-        </div>
-
-      </div>
-
-      <div class="card">
-
-        <button class="like-btn" onclick="like()">❤️</button>
-
-        <img src="https://images.unsplash.com/photo-1614294148960-9aa740632a87?q=80&w=1200&auto=format&fit=crop">
-
-        <div class="card-content">
-
-          <h4>Temple Adventure</h4>
-
-          <p>Explore hidden Minecraft temples.</p>
-
-          <button>Download</button>
+          <a href="downloads/map-world.zip" download>
+            <button>Download</button>
+          </a>
 
         </div>
 
@@ -612,18 +582,6 @@
 
     </div>
 
-    <div class="server-box">
-
-      <h4>CubeCraft</h4>
-
-      <p>IP: play.cubecraft.net</p>
-
-      <button onclick="copyServer('play.cubecraft.net')">
-        Copy IP
-      </button>
-
-    </div>
-
   </section>
 
   <section class="section" id="news">
@@ -635,7 +593,7 @@
       <h4>New Minecraft Update Coming</h4>
 
       <p>
-        Mojang announced new mobs, blocks and survival features.
+        Mojang announced new survival features and mobs.
       </p>
 
     </div>
@@ -645,7 +603,7 @@
       <h4>Best Seeds of 2026</h4>
 
       <p>
-        Explore new amazing survival seeds with villages.
+        Explore amazing survival seeds with villages.
       </p>
 
     </div>
@@ -658,13 +616,10 @@
 
     <div class="gallery">
 
-      <img src="https://images.unsplash.com/photo-1627856013091-fed6e4e30025?q=80&w=1200&auto=format&fit=crop">
-
-      <img src="https://images.unsplash.com/photo-1635322966219-b75ed372eb01?q=80&w=1200&auto=format&fit=crop">
-
-      <img src="https://images.unsplash.com/photo-1610563166150-b34df4f3bcd6?q=80&w=1200&auto=format&fit=crop">
-
-      <img src="https://images.unsplash.com/photo-1604076913837-52ab5629fba9?q=80&w=1200&auto=format&fit=crop">
+      <img src="images/skin1.jpg">
+      <img src="images/skin2.jpg">
+      <img src="images/map1.jpg">
+      <img src="images/hero.jpg">
 
     </div>
 
@@ -694,7 +649,7 @@
     <h3>Subscribe For Updates</h3>
 
     <p>
-      Get latest Minecraft maps, skins and server updates.
+      Get latest Minecraft maps and skins updates.
     </p>
 
     <input type="email"
