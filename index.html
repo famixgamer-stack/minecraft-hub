@@ -20,6 +20,12 @@
     body{
       background:#0f172a;
       color:white;
+      transition:0.3s;
+    }
+
+    body.light-mode{
+      background:#f1f5f9;
+      color:#111827;
     }
 
     header{
@@ -45,6 +51,10 @@
       flex-wrap:wrap;
     }
 
+    body.light-mode nav{
+      background:#cbd5e1;
+    }
+
     nav a{
       color:white;
       text-decoration:none;
@@ -52,8 +62,21 @@
       transition:0.3s;
     }
 
+    body.light-mode nav a{
+      color:#111827;
+    }
+
     nav a:hover{
       color:#22c55e;
+    }
+
+    .theme-btn{
+      position:fixed;
+      right:20px;
+      bottom:20px;
+      z-index:999;
+      border-radius:50px;
+      padding:14px 18px;
     }
 
     .hero{
@@ -90,11 +113,6 @@
       font-size:22px;
       color:#e2e8f0;
       margin-bottom:30px;
-    }
-
-    .hero button{
-      padding:15px 25px;
-      font-size:18px;
     }
 
     button{
@@ -140,9 +158,13 @@
       box-shadow:0 0 15px rgba(0,0,0,0.4);
     }
 
+    body.light-mode .card{
+      background:white;
+      color:#111827;
+    }
+
     .card:hover{
       transform:translateY(-10px);
-      background:#334155;
       box-shadow:0 0 25px rgba(34,197,94,0.5);
     }
 
@@ -166,36 +188,23 @@
       margin-bottom:15px;
     }
 
-    .stats{
-      background:#111827;
-      padding:60px 20px;
+    body.light-mode .card p{
+      color:#374151;
     }
 
-    .stats-container{
-      max-width:1000px;
-      margin:auto;
-      display:grid;
-      grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
-      gap:25px;
+    .search-box{
       text-align:center;
+      margin-bottom:40px;
     }
 
-    .stat-box{
-      background:#1e293b;
-      padding:35px;
-      border-radius:16px;
-      transition:0.3s;
-    }
-
-    .stat-box:hover{
-      transform:translateY(-8px);
-      background:#334155;
-    }
-
-    .stat-box h2{
-      color:#22c55e;
-      font-size:45px;
-      margin-bottom:10px;
+    .search-box input{
+      width:320px;
+      max-width:90%;
+      padding:14px;
+      border:none;
+      border-radius:10px;
+      outline:none;
+      font-size:16px;
     }
 
     .gallery{
@@ -216,26 +225,22 @@
       transform:scale(1.05);
     }
 
-    .newsletter{
-      background:#111827;
-      padding:70px 20px;
-      text-align:center;
-    }
-
-    .newsletter h3{
-      color:#22c55e;
-      font-size:38px;
+    .server-box{
+      background:#1e293b;
+      padding:25px;
+      border-radius:16px;
       margin-bottom:20px;
     }
 
-    .newsletter input{
-      padding:14px;
-      width:320px;
-      border:none;
-      border-radius:10px;
-      outline:none;
-      margin-bottom:15px;
-      font-size:16px;
+    body.light-mode .server-box{
+      background:white;
+      color:#111827;
+    }
+
+    .server-box h4{
+      color:#22c55e;
+      margin-bottom:10px;
+      font-size:26px;
     }
 
     footer{
@@ -244,6 +249,11 @@
       padding:30px;
       color:#94a3b8;
       margin-top:40px;
+    }
+
+    body.light-mode footer{
+      background:#cbd5e1;
+      color:#111827;
     }
 
   </style>
@@ -264,9 +274,14 @@
     <a href="#">Home</a>
     <a href="#skins">Skins</a>
     <a href="#maps">Maps</a>
+    <a href="#servers">Servers</a>
     <a href="#gallery">Gallery</a>
 
   </nav>
+
+  <button class="theme-btn" onclick="toggleTheme()">
+    🌙 Theme
+  </button>
 
   <section class="hero">
 
@@ -278,41 +293,14 @@
 
   </section>
 
-  <section class="stats">
+  <section class="section">
 
-    <div class="stats-container">
+    <div class="search-box">
 
-      <div class="stat-box">
-
-        <h2>500+</h2>
-
-        <p>Skins</p>
-
-      </div>
-
-      <div class="stat-box">
-
-        <h2>200+</h2>
-
-        <p>Maps</p>
-
-      </div>
-
-      <div class="stat-box">
-
-        <h2>10K+</h2>
-
-        <p>Players</p>
-
-      </div>
-
-      <div class="stat-box">
-
-        <h2>100+</h2>
-
-        <p>Seeds</p>
-
-      </div>
+      <input type="text"
+      id="searchInput"
+      placeholder="Search skins or maps..."
+      onkeyup="searchCards()">
 
     </div>
 
@@ -322,7 +310,7 @@
 
     <h3>Popular Skins</h3>
 
-    <div class="cards">
+    <div class="cards" id="skinsCards">
 
       <div class="card">
 
@@ -380,7 +368,7 @@
 
     <h3>Best Maps</h3>
 
-    <div class="cards">
+    <div class="cards" id="mapsCards">
 
       <div class="card">
 
@@ -418,6 +406,48 @@
 
   </section>
 
+  <section class="section" id="servers">
+
+    <h3>Popular Minecraft Servers</h3>
+
+    <div class="server-box">
+
+      <h4>Hypixel</h4>
+
+      <p>IP: mc.hypixel.net</p>
+
+      <button onclick="copyServer('mc.hypixel.net')">
+        Copy IP
+      </button>
+
+    </div>
+
+    <div class="server-box">
+
+      <h4>Mineplex</h4>
+
+      <p>IP: us.mineplex.com</p>
+
+      <button onclick="copyServer('us.mineplex.com')">
+        Copy IP
+      </button>
+
+    </div>
+
+    <div class="server-box">
+
+      <h4>CubeCraft</h4>
+
+      <p>IP: play.cubecraft.net</p>
+
+      <button onclick="copyServer('play.cubecraft.net')">
+        Copy IP
+      </button>
+
+    </div>
+
+  </section>
+
   <section class="section" id="gallery">
 
     <h3>Minecraft Gallery</h3>
@@ -436,28 +466,59 @@
 
   </section>
 
-  <section class="newsletter">
-
-    <h3>Join Minecraft Hub</h3>
-
-    <p style="margin-bottom:20px;color:#cbd5e1;">
-      Get latest Minecraft maps and skins updates.
-    </p>
-
-    <input type="email"
-    placeholder="Enter your email">
-
-    <br>
-
-    <button>Subscribe</button>
-
-  </section>
-
   <footer>
 
     <p>© 2026 Minecraft Hub | Made for Minecraft Players</p>
 
   </footer>
+
+  <script>
+
+    function toggleTheme(){
+
+      document.body.classList.toggle("light-mode");
+
+    }
+
+    function copyServer(ip){
+
+      navigator.clipboard.writeText(ip);
+
+      alert("Server IP Copied: " + ip);
+
+    }
+
+    function searchCards(){
+
+      let input =
+      document.getElementById("searchInput")
+      .value.toLowerCase();
+
+      let cards =
+      document.querySelectorAll(".card");
+
+      cards.forEach(card => {
+
+        let text =
+        card.innerText.toLowerCase();
+
+        if(text.includes(input)){
+
+          card.style.display = "block";
+
+        }
+
+        else{
+
+          card.style.display = "none";
+
+        }
+
+      });
+
+    }
+
+  </script>
 
 </body>
 
