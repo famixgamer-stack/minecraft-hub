@@ -13,7 +13,7 @@
       margin:0;
       padding:0;
       box-sizing:border-box;
-      font-family:Arial, sans-serif;
+      font-family:Arial,sans-serif;
       scroll-behavior:smooth;
     }
 
@@ -35,10 +35,11 @@
       position:sticky;
       top:0;
       z-index:1000;
+      box-shadow:0 4px 10px rgba(0,0,0,0.3);
     }
 
     header h1{
-      font-size:48px;
+      font-size:50px;
       margin-bottom:10px;
     }
 
@@ -77,6 +78,7 @@
       z-index:999;
       border-radius:50px;
       padding:14px 18px;
+      font-size:18px;
     }
 
     .hero{
@@ -87,11 +89,11 @@
       background-size:cover;
       background-position:center;
       text-align:center;
-      padding:140px 20px;
+      padding:160px 20px;
     }
 
     .hero h2{
-      font-size:65px;
+      font-size:70px;
       color:#22c55e;
       margin-bottom:15px;
       animation:glow 2s infinite alternate;
@@ -110,7 +112,7 @@
     }
 
     .hero p{
-      font-size:22px;
+      font-size:24px;
       color:#e2e8f0;
       margin-bottom:30px;
     }
@@ -120,7 +122,7 @@
       border:none;
       color:white;
       padding:12px 18px;
-      border-radius:8px;
+      border-radius:10px;
       cursor:pointer;
       font-weight:bold;
       transition:0.3s;
@@ -140,8 +142,23 @@
     .section h3{
       text-align:center;
       color:#22c55e;
+      margin-bottom:45px;
+      font-size:42px;
+    }
+
+    .search-box{
+      text-align:center;
       margin-bottom:40px;
-      font-size:40px;
+    }
+
+    .search-box input{
+      width:340px;
+      max-width:90%;
+      padding:15px;
+      border:none;
+      border-radius:12px;
+      outline:none;
+      font-size:16px;
     }
 
     .cards{
@@ -152,10 +169,11 @@
 
     .card{
       background:#1e293b;
-      border-radius:16px;
+      border-radius:18px;
       overflow:hidden;
       transition:0.3s;
       box-shadow:0 0 15px rgba(0,0,0,0.4);
+      position:relative;
     }
 
     body.light-mode .card{
@@ -192,37 +210,55 @@
       color:#374151;
     }
 
-    .search-box{
-      text-align:center;
-      margin-bottom:40px;
+    .like-btn{
+      position:absolute;
+      top:15px;
+      right:15px;
+      background:red;
+      border-radius:50%;
+      width:45px;
+      height:45px;
+      font-size:20px;
     }
 
-    .search-box input{
-      width:320px;
-      max-width:90%;
-      padding:14px;
-      border:none;
-      border-radius:10px;
-      outline:none;
-      font-size:16px;
+    .stats{
+      background:#111827;
+      padding:60px 20px;
     }
 
-    .gallery{
+    body.light-mode .stats{
+      background:#dbeafe;
+    }
+
+    .stats-container{
+      max-width:1000px;
+      margin:auto;
       display:grid;
-      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-      gap:20px;
+      grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+      gap:25px;
+      text-align:center;
     }
 
-    .gallery img{
-      width:100%;
-      height:220px;
-      object-fit:cover;
+    .stat-box{
+      background:#1e293b;
+      padding:35px;
       border-radius:16px;
       transition:0.3s;
     }
 
-    .gallery img:hover{
-      transform:scale(1.05);
+    body.light-mode .stat-box{
+      background:white;
+      color:#111827;
+    }
+
+    .stat-box:hover{
+      transform:translateY(-8px);
+    }
+
+    .stat-box h2{
+      color:#22c55e;
+      font-size:45px;
+      margin-bottom:10px;
     }
 
     .server-box{
@@ -243,6 +279,92 @@
       font-size:26px;
     }
 
+    .news-box{
+      background:#1e293b;
+      padding:25px;
+      border-radius:16px;
+      margin-bottom:20px;
+    }
+
+    body.light-mode .news-box{
+      background:white;
+      color:#111827;
+    }
+
+    .news-box h4{
+      color:#22c55e;
+      margin-bottom:10px;
+      font-size:26px;
+    }
+
+    .gallery{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:20px;
+    }
+
+    .gallery img{
+      width:100%;
+      height:220px;
+      object-fit:cover;
+      border-radius:16px;
+      transition:0.3s;
+    }
+
+    .gallery img:hover{
+      transform:scale(1.05);
+    }
+
+    .comments-section{
+      max-width:700px;
+      margin:auto;
+    }
+
+    .comments-section textarea{
+      width:100%;
+      height:120px;
+      padding:15px;
+      border:none;
+      border-radius:12px;
+      outline:none;
+      resize:none;
+      margin-bottom:15px;
+      font-size:16px;
+    }
+
+    .comment{
+      background:#1e293b;
+      padding:15px;
+      border-radius:12px;
+      margin-top:15px;
+    }
+
+    body.light-mode .comment{
+      background:white;
+      color:#111827;
+    }
+
+    .newsletter{
+      background:#111827;
+      text-align:center;
+      padding:70px 20px;
+    }
+
+    body.light-mode .newsletter{
+      background:#dbeafe;
+    }
+
+    .newsletter input{
+      width:320px;
+      max-width:90%;
+      padding:14px;
+      border:none;
+      border-radius:10px;
+      outline:none;
+      margin-top:15px;
+      margin-bottom:15px;
+    }
+
     footer{
       background:#0b1120;
       text-align:center;
@@ -256,6 +378,22 @@
       color:#111827;
     }
 
+    @media(max-width:768px){
+
+      .hero h2{
+        font-size:45px;
+      }
+
+      .hero p{
+        font-size:18px;
+      }
+
+      header h1{
+        font-size:38px;
+      }
+
+    }
+
   </style>
 </head>
 
@@ -265,7 +403,7 @@
 
     <h1>Minecraft Hub</h1>
 
-    <p>Best Minecraft Maps, Skins & Tutorials</p>
+    <p>Best Minecraft Maps, Skins & Servers</p>
 
   </header>
 
@@ -275,12 +413,14 @@
     <a href="#skins">Skins</a>
     <a href="#maps">Maps</a>
     <a href="#servers">Servers</a>
+    <a href="#news">News</a>
     <a href="#gallery">Gallery</a>
+    <a href="#comments">Comments</a>
 
   </nav>
 
   <button class="theme-btn" onclick="toggleTheme()">
-    🌙 Theme
+    🌙
   </button>
 
   <section class="hero">
@@ -290,6 +430,34 @@
     <p>Download free Minecraft content and improve your gameplay.</p>
 
     <button>Explore Now</button>
+
+  </section>
+
+  <section class="stats">
+
+    <div class="stats-container">
+
+      <div class="stat-box">
+        <h2>500+</h2>
+        <p>Skins</p>
+      </div>
+
+      <div class="stat-box">
+        <h2>200+</h2>
+        <p>Maps</p>
+      </div>
+
+      <div class="stat-box">
+        <h2>10K+</h2>
+        <p>Players</p>
+      </div>
+
+      <div class="stat-box">
+        <h2>100+</h2>
+        <p>Servers</p>
+      </div>
+
+    </div>
 
   </section>
 
@@ -310,9 +478,11 @@
 
     <h3>Popular Skins</h3>
 
-    <div class="cards" id="skinsCards">
+    <div class="cards">
 
       <div class="card">
+
+        <button class="like-btn" onclick="like()">❤️</button>
 
         <img src="https://images.unsplash.com/photo-1632501641765-e568d28b0015?q=80&w=1200&auto=format&fit=crop">
 
@@ -330,6 +500,8 @@
 
       <div class="card">
 
+        <button class="like-btn" onclick="like()">❤️</button>
+
         <img src="https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?q=80&w=1200&auto=format&fit=crop">
 
         <div class="card-content">
@@ -345,6 +517,8 @@
       </div>
 
       <div class="card">
+
+        <button class="like-btn" onclick="like()">❤️</button>
 
         <img src="https://images.unsplash.com/photo-1627588040935-c8c6c3dd6ec5?q=80&w=1200&auto=format&fit=crop">
 
@@ -368,9 +542,11 @@
 
     <h3>Best Maps</h3>
 
-    <div class="cards" id="mapsCards">
+    <div class="cards">
 
       <div class="card">
+
+        <button class="like-btn" onclick="like()">❤️</button>
 
         <img src="https://images.unsplash.com/photo-1626544827763-d516dce335e2?q=80&w=1200&auto=format&fit=crop">
 
@@ -387,6 +563,8 @@
       </div>
 
       <div class="card">
+
+        <button class="like-btn" onclick="like()">❤️</button>
 
         <img src="https://images.unsplash.com/photo-1614294148960-9aa740632a87?q=80&w=1200&auto=format&fit=crop">
 
@@ -408,7 +586,7 @@
 
   <section class="section" id="servers">
 
-    <h3>Popular Minecraft Servers</h3>
+    <h3>Popular Servers</h3>
 
     <div class="server-box">
 
@@ -448,6 +626,32 @@
 
   </section>
 
+  <section class="section" id="news">
+
+    <h3>Minecraft News</h3>
+
+    <div class="news-box">
+
+      <h4>New Minecraft Update Coming</h4>
+
+      <p>
+        Mojang announced new mobs, blocks and survival features.
+      </p>
+
+    </div>
+
+    <div class="news-box">
+
+      <h4>Best Seeds of 2026</h4>
+
+      <p>
+        Explore new amazing survival seeds with villages.
+      </p>
+
+    </div>
+
+  </section>
+
   <section class="section" id="gallery">
 
     <h3>Minecraft Gallery</h3>
@@ -463,6 +667,42 @@
       <img src="https://images.unsplash.com/photo-1604076913837-52ab5629fba9?q=80&w=1200&auto=format&fit=crop">
 
     </div>
+
+  </section>
+
+  <section class="section" id="comments">
+
+    <h3>Player Comments</h3>
+
+    <div class="comments-section">
+
+      <textarea id="commentInput"
+      placeholder="Write your comment..."></textarea>
+
+      <button onclick="addComment()">
+        Post Comment
+      </button>
+
+      <div id="commentsList"></div>
+
+    </div>
+
+  </section>
+
+  <section class="newsletter">
+
+    <h3>Subscribe For Updates</h3>
+
+    <p>
+      Get latest Minecraft maps, skins and server updates.
+    </p>
+
+    <input type="email"
+    placeholder="Enter your email">
+
+    <br>
+
+    <button>Subscribe</button>
 
   </section>
 
@@ -484,7 +724,13 @@
 
       navigator.clipboard.writeText(ip);
 
-      alert("Server IP Copied: " + ip);
+      alert("Copied: " + ip);
+
+    }
+
+    function like(){
+
+      alert("Added to favorites ❤️");
 
     }
 
@@ -515,6 +761,31 @@
         }
 
       });
+
+    }
+
+    function addComment(){
+
+      let input =
+      document.getElementById("commentInput");
+
+      let commentsList =
+      document.getElementById("commentsList");
+
+      if(input.value !== ""){
+
+        let div =
+        document.createElement("div");
+
+        div.classList.add("comment");
+
+        div.innerHTML = input.value;
+
+        commentsList.prepend(div);
+
+        input.value = "";
+
+      }
 
     }
 
